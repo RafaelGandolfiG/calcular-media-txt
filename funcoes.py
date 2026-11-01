@@ -1,6 +1,7 @@
 import pandas as pd
 from aluno import Aluno
 from dados import materias, turmas
+from turma import Turma
 
 
 def carregar_txt():
@@ -257,17 +258,26 @@ def mostrar_notas(aluno):
         "Notas": aluno.notas[materia.nome],
     }
     tabela = pd.DataFrame(dados)
+    nota_media = aluno.media_por_materia(aluno)
+    if nota_media >= 6:
+        situacao = "aprovado"
+    elif nota_media >= 4:
+        situacao = "exame"
+    else:
+        situacao = "reprovado"
     media = {
         "Turma": "-",
         "Aluno": "-",
         "Id": "-",
         "Materia": "-",
         "Notas": "-",
+        "Media": round(nota_media, 2),
+        "Situação": situacao
     }
     final = pd.Series(media, name="Media")
     final = final.to_frame().T
-    final["Media"] = aluno.media_por_materia(materia)
     tabela = pd.concat([tabela, final], ignore_index=True)
+    tabela = tabela.fillna("-")
     print(tabela.to_string(index=False))
 
 

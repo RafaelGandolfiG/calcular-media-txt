@@ -1,4 +1,8 @@
-from funcoes import carregar_txt, criar, logar
+from funcoes import *
+from aluno import Aluno
+from turma import Turma
+from materia import Materia
+from dados import *
 
 
 def main():

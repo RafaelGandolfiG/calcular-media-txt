@@ -23,13 +23,23 @@ class Turma:
             print("Não existe esse aluno")
 
     def listar_alunos(self):
-        print(f"\nTurma: {self.nome}")
-        print("-" * 30)
-        print(f"{'ID':<5} | {'Nome':<20}")
-        print("-" * 30)
+        dados = []
         for aluno in self.alunos:
-            print(f"{aluno.id:<5} | {aluno.nome:<20}")
-        print("-" * 30)
+            nota = aluno.media_geral()
+            if nota >= 6:
+                situacao = "Aprovado"
+            elif nota >= 4:
+                situacao = "Exame"
+            else:
+                situacao = "Reprovado"
+            dados.append(
+                {
+                    "Turma": self.nome,
+                    "Aluno": aluno.nome,
+                    "Id": aluno.id,
+                    "Situacao": situacao,
+                }
+            )
 
     def classificar_alunos(self):
         self.situacoes = {"aprovados": [], "exame": [], "reprovados": []}
