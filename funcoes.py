@@ -208,15 +208,60 @@ def mostrar_resumo():
     turmas[turma].mostrar_resumo()
 
 
+def resumo_turmas():
+    for turma in turmas.values():
+        dados = []
+        for aluno in turma.alunos:
+            nota = aluno.media_geral()
+            if not aluno.notas:
+                situacao = "sem notas"
+            elif nota >= 6:
+                situacao = "aprovado"
+            elif nota >= 4:
+                situacao = "exame"
+            else:
+                situacao = "reprovado"
+            dados.append(
+                {
+                    "Turma": turma.nome,
+                    "Id": aluno.id,
+                    "Aluno": aluno.nome,
+                    "Média geral": round(nota, 2),
+                    "Situação": situacao,
+                }
+            )
+        print(f"\nTurma: {turma.nome}")
+        if dados:
+            tabela = pd.DataFrame(dados)
+            print(tabela.to_string(index=False))
+        else:
+            print("Nenhum aluno cadastrado")
+
+
+def media_todas_turmas():
+    dados = []
+    for turma in turmas.values():
+        dados.append(
+            {"Turma": turma.nome, "Média geral": round(turma.media_turma(), 2)}
+        )
+        tabela = pd.DataFrame(dados)
+    print(tabela.to_string(index=False))
+    print()
+
+
 def menu_turma():
     while True:
-        print("[1] Listar alunos\n[2] Resumo da turma")
+        print(
+            "[1] Listar alunos\n[2] Resumo da turma\n[3] Resumo todas as turmas\n[4] Médias das turmas\n[0] Sair"
+        )
         escolha = input("Escolha: ")
         match escolha:
             case "1":
                 listar_alunos()
             case "2":
                 mostrar_resumo()
+            case "3":
+                resumo_turmas()
             case "0":
                 print("Saindo da área das turmas")
                 return
@@ -228,7 +273,10 @@ def menu_turma():
 def mostrar_notas(aluno):
     for turma in turmas:
         for i in turmas[turma].alunos:
-            if i.id == aluno.id and i.nome.strip().lower() == aluno.nome.strip().lower():
+            if (
+                i.id == aluno.id
+                and i.nome.strip().lower() == aluno.nome.strip().lower()
+            ):
                 break
         else:
             continue
@@ -272,7 +320,7 @@ def mostrar_notas(aluno):
         "Materia": "-",
         "Notas": "-",
         "Media": round(nota_media, 2),
-        "Situação": situacao
+        "Situação": situacao,
     }
     final = pd.Series(media, name="Media")
     final = final.to_frame().T

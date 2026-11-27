@@ -82,3 +82,11 @@ class Turma:
         tabela = pd.DataFrame(dados)
         print(f"\nResumo da turma {self.nome}")
         print(tabela.to_string(index=False))
+
+    def media_turma(self):
+        soma = 0
+        for aluno in self.alunos:
+            soma += aluno.media_geral()
+        if len(self.alunos) == 0:
+            return 0
+        return soma / len(self.alunos)
