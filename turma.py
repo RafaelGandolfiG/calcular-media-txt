@@ -22,25 +22,6 @@ class Turma:
         else:
             print("Não existe esse aluno")
 
-    def listar_alunos(self):
-        dados = []
-        for aluno in self.alunos:
-            nota = aluno.media_geral()
-            if nota >= 6:
-                situacao = "Aprovado"
-            elif nota >= 4:
-                situacao = "Exame"
-            else:
-                situacao = "Reprovado"
-            dados.append(
-                {
-                    "Turma": self.nome,
-                    "Aluno": aluno.nome,
-                    "Id": aluno.id,
-                    "Situacao": situacao,
-                }
-            )
-
     def classificar_alunos(self):
         self.situacoes = {"aprovados": [], "exame": [], "reprovados": []}
         for aluno in self.alunos:
@@ -68,11 +49,20 @@ class Turma:
                         "Situação": situacao.capitalize(),
                     }
                 )
-        tabela = pd.DataFrame(dados)
-        if tabela.empty:
+        if not dados:
             print("Nenhum aluno classificado")
-        else:
-            print(tabela.to_string(index=False))
+            return
+        media = {
+            "Turma": self.nome,
+            "ID": "-",
+            "Nome": "MÉDIA DA TURMA",
+            "Média": round(self.media_turma(), 2),
+            "Situação": "-",
+        }
+        tabela = pd.DataFrame(dados)
+        final = pd.DataFrame([media])
+        tabela = pd.concat([tabela, final], ignore_index=True)
+        print(tabela.to_string(index=False))
 
     def mostrar_resumo(self):
         self.classificar_alunos()

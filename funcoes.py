@@ -57,6 +57,9 @@ def salvar_txt():
                             materia.nome,
                             materia.professor,
                         ]
+                        # if materia.nome in aluno.notas:
+                        #     for nota in aluno.notas[materia.nome]:
+                        #         dados.append(str(nota))
                         for chave, notas in aluno.notas.items():
                             if chave == materia.nome:
                                 for nota in notas:
@@ -244,7 +247,7 @@ def media_todas_turmas():
         dados.append(
             {"Turma": turma.nome, "Média geral": round(turma.media_turma(), 2)}
         )
-        tabela = pd.DataFrame(dados)
+    tabela = pd.DataFrame(dados)
     print(tabela.to_string(index=False))
     print()
 
@@ -262,6 +265,8 @@ def menu_turma():
                 mostrar_resumo()
             case "3":
                 resumo_turmas()
+            case "4":
+                media_todas_turmas()
             case "0":
                 print("Saindo da área das turmas")
                 return
