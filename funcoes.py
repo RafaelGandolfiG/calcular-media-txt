@@ -311,7 +311,7 @@ def mostrar_notas(aluno):
         "Notas": aluno.notas[materia.nome],
     }
     tabela = pd.DataFrame(dados)
-    nota_media = aluno.media_por_materia(aluno)
+    nota_media = aluno.media_por_materia(materia)
     if nota_media >= 6:
         situacao = "aprovado"
     elif nota_media >= 4:
